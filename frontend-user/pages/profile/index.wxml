@@ -1,0 +1,48 @@
+<view class="profile-page theme-page">
+  <view class="profile-hero">
+    <view class="avatar-shell">
+      <view class="avatar-core">食</view>
+    </view>
+    <view class="profile-copy">
+      <text class="profile-name">用户中心</text>
+      <text class="profile-desc">常用入口、订单记录和项目说明都放在这里，风格也统一到点单页了。</text>
+    </view>
+  </view>
+
+  <view class="profile-stat-grid">
+    <view class="profile-stat theme-card">
+      <text class="profile-stat-label">体验主题</text>
+      <text class="profile-stat-value">黄橙暖调</text>
+    </view>
+    <view class="profile-stat theme-card">
+      <text class="profile-stat-label">当前版本</text>
+      <text class="profile-stat-value">v1.0.0</text>
+    </view>
+  </view>
+
+  <view class="profile-menu theme-card">
+    <view class="profile-item" bindtap="goToOrders">
+      <view class="profile-item-left">
+        <text class="profile-item-icon">单</text>
+        <text class="profile-item-label">我的订单</text>
+      </view>
+      <text class="profile-item-arrow">查看</text>
+    </view>
+
+    <view class="profile-item" bindtap="goToSettings">
+      <view class="profile-item-left">
+        <text class="profile-item-icon soft">设</text>
+        <text class="profile-item-label">设置</text>
+      </view>
+      <text class="profile-item-arrow">待完善</text>
+    </view>
+
+    <view class="profile-item" bindtap="showAbout">
+      <view class="profile-item-left">
+        <text class="profile-item-icon dark">关</text>
+        <text class="profile-item-label">关于项目</text>
+      </view>
+      <text class="profile-item-arrow">详情</text>
+    </view>
+  </view>
+</view>

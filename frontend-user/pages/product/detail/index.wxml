@@ -1,0 +1,40 @@
+<view class="detail-page">
+  <view class="detail-loading" wx:if="{{loading}}">
+    <view class="loading-orb"></view>
+    <text class="loading-text">正在准备菜品详情...</text>
+  </view>
+
+  <view wx:else class="detail-body">
+    <view class="detail-media">
+      <image wx:if="{{product.imageUrl}}" class="detail-image" src="{{product.imageUrl}}" mode="aspectFill"></image>
+      <view wx:else class="detail-image placeholder">
+        <text>暂无图片</text>
+      </view>
+      <view class="detail-overlay">
+        <text class="detail-pill" wx:if="{{product.isNew}}">新品推荐</text>
+      </view>
+    </view>
+
+    <view class="detail-card">
+      <text class="detail-name">{{product.name}}</text>
+      <view class="detail-price-row">
+        <view class="detail-price">
+          <text class="price-symbol">￥</text>
+          <text class="price-number">{{product.price}}</text>
+        </view>
+        <text class="detail-meta" wx:if="{{product.categoryName}}">{{product.categoryName}}</text>
+      </view>
+      <text class="detail-desc">{{product.description || '这道菜正在等待更详细的介绍。'}}</text>
+    </view>
+
+    <view class="purchase-panel">
+      <view class="qty-panel">
+        <view class="qty-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="decreaseQuantity">-</view>
+        <text class="qty-value">{{quantity}}</text>
+        <view class="qty-btn" bindtap="increaseQuantity">+</view>
+      </view>
+      <button class="secondary-btn" bindtap="addToCart">加入购物车</button>
+      <button class="primary-btn" bindtap="payNow">确认支付</button>
+    </view>
+  </view>
+</view>

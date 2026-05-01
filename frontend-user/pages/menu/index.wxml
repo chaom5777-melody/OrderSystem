@@ -1,0 +1,119 @@
+<view class="menu-page">
+  <view class="hero">
+    <view class="hero-copy">
+      <text class="hero-kicker">SMART ORDER</text>
+      <text class="hero-title">浠婂ぉ鎯崇偣鐐逛粈涔堬紵</text>
+      <text class="hero-subtitle">鐜扮偣鐜板仛锛岀儹鑿滄洿棣欍€傛敮鎸佹悳绱㈠拰鍒嗙被绛涢€夛紝鐐瑰崟浼氭洿蹇竴浜涖€?/text>
+    </view>
+    <view class="hero-summary">
+      <view class="summary-pill">
+        <text class="summary-label">宸查€夊晢鍝?/text>
+        <text class="summary-value">{{cartCount}}</text>
+      </view>
+      <view class="summary-pill">
+        <text class="summary-label">褰撳墠鍚堣</text>
+        <text class="summary-value">锟{cartTotal}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="toolbar">
+    <view class="search-shell">
+      <text class="search-mark">鎼?/text>
+      <input class="search-input" placeholder="鎼滅储鑿滃搧鍚嶇О鎴栫畝浠? value="{{searchKey}}" bindinput="onSearchInput" />
+      <text class="search-clear" wx:if="{{searchKey}}" bindtap="clearSearch">娓呴櫎</text>
+    </view>
+
+    <scroll-view class="category-bar" scroll-x="true" show-scrollbar="false">
+      <view class="chip {{currentCategory === 'all' ? 'active' : ''}}" bindtap="onCategoryChange" data-category="all">鍏ㄩ儴</view>
+      <view wx:for="{{categories}}" wx:key="id" class="chip {{currentCategory === item.name ? 'active' : ''}}" bindtap="onCategoryChange" data-category="{{item.name}}">
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="state-loading" wx:if="{{loading}}">
+    <view class="skeleton-card" wx:for="{{[1,2,3,4]}}" wx:key="index">
+      <view class="skeleton-image"></view>
+      <view class="skeleton-main">
+        <view class="skeleton-line title"></view>
+        <view class="skeleton-line"></view>
+        <view class="skeleton-line short"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-grid" wx:else>
+    <view class="dish-card" wx:for="{{filteredMenu}}" wx:key="id" bindtap="viewProductDetail" data-id="{{item.id}}">
+      <view class="dish-media">
+        <image wx:if="{{item.imageUrl}}" class="dish-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        <view wx:else class="dish-image placeholder">
+          <text>鏆傛棤鍥剧墖</text>
+        </view>
+      </view>
+      <view class="dish-body">
+        <view class="dish-head">
+          <text class="dish-name">{{item.name}}</text>
+          <text class="dish-tag" wx:if="{{item.isNew}}">鏂板搧</text>
+        </view>
+        <text class="dish-desc">{{item.description || '杩欓亾鑿滄鍦ㄧ瓑寰呮洿璇︾粏鐨勪粙缁嶃€?}}</text>
+        <view class="dish-foot">
+          <view class="price-wrap">
+            <text class="price-symbol">锟?/text>
+            <text class="price-value">{{item.price}}</text>
+          </view>
+          <button class="add-button" catchtap="addToCart" data-id="{{item.id}}" data-name="{{item.name}}" data-price="{{item.price}}">鍔犲叆</button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{filteredMenu.length === 0}}" class="empty-state">
+      <text class="empty-title">娌℃湁鎵惧埌鍖归厤鐨勮彍鍝?/text>
+      <text class="empty-desc">鎹釜鍏抽敭璇嶈瘯璇曪紝鎴栚€呭垏鍥炲叏閮ㄥ垎绫荤湅鐪嬨€?/text>
+    </view>
+  </view>
+
+  <view class="cart-fab {{cartCount > 0 ? 'active' : ''}}" bindtap="toggleCart">
+    <view class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+    <view class="cart-main">
+      <text class="cart-title">璐墿杞?/text>
+      <text class="cart-subtitle">锟{cartTotal}}</text>
+    </view>
+    <text class="cart-arrow">{{showCart ? '鏀惰捣' : '鏌ョ湅'}}</text>
+  </view>
+
+  <view class="cart-mask" wx:if="{{showCart}}" bindtap="toggleCart"></view>
+  <view class="cart-sheet" wx:if="{{showCart}}">
+    <view class="sheet-handle"></view>
+    <view class="sheet-header">
+      <view>
+        <text class="sheet-title">璐墿杞?/text>
+        <text class="sheet-subtitle">鍏?{{cartCount}} 浠讹紝纭鏀粯鍚庣敓鎴愯鍗?/text>
+      </view>
+      <text class="sheet-clear" bindtap="clearCart">娓呯┖</text>
+    </view>
+
+    <scroll-view class="sheet-list" scroll-y="true">
+      <view class="sheet-item" wx:for="{{cart}}" wx:key="id">
+        <view class="sheet-item-main">
+          <text class="sheet-item-name">{{item.name}}</text>
+          <text class="sheet-item-price">锟{item.lineTotal}}</text>
+        </view>
+        <view class="sheet-item-actions">
+          <view class="qty-btn" bindtap="decreaseQty" data-id="{{item.id}}">-</view>
+          <text class="qty-text">{{item.quantity}}</text>
+          <view class="qty-btn" bindtap="increaseQty" data-id="{{item.id}}">+</view>
+          <text class="remove-btn" bindtap="removeItem" data-id="{{item.id}}">鍒犻櫎</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="sheet-footer">
+      <view>
+        <text class="sheet-total-label">搴斾粯</text>
+        <text class="sheet-total-value">锟{cartTotal}}</text>
+      </view>
+      <button class="submit-button" bindtap="payCartOrder">纭鏀粯</button>
+    </view>
+  </view>
+</view>

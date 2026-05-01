@@ -1,0 +1,38 @@
+# Java
+/backend/target/
+/microservices/**/target/
+/backend/.idea/
+/backend/.classpath
+/backend/.project
+/backend/.settings/
+/backend/startup.log
+
+# Node
+/frontend-admin/node_modules/
+/frontend-admin/dist/
+/frontend-admin/.vite/
+/frontend-user/node_modules/
+
+# WeChat
+/frontend-user/miniprogram_npm/
+/frontend-user/.idea/
+/frontend-user/project.private.config.json
+
+# Uploads / local data
+/uploads/
+
+# IDE
+/.idea/
+*.iml
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml

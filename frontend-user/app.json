@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/menu/index",
+    "pages/order/index",
+    "pages/profile/index"
+  ],
+  "subpackages": [
+    {
+      "root": "pages/order/detail",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/product/detail",
+      "pages": [
+        "index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "餐厅点单",
+    "navigationBarBackgroundColor": "#fff7ed",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fff8ef"
+  },
+  "tabBar": {
+    "color": "#94a3b8",
+    "selectedColor": "#ea580c",
+    "backgroundColor": "#fffaf5",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/menu/index",
+        "text": "点单"
+      },
+      {
+        "pagePath": "pages/order/index",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  }
+}

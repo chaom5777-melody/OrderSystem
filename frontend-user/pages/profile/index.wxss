@@ -1,0 +1,131 @@
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 32rpx 28rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(135deg, #111827, #ea580c);
+  color: #ffffff;
+  box-shadow: 0 24rpx 60rpx rgba(234, 88, 12, 0.2);
+}
+
+.avatar-shell {
+  width: 110rpx;
+  height: 110rpx;
+  padding: 6rpx;
+  border-radius: 34rpx;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.avatar-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 28rpx;
+  background: #ffffff;
+  color: #ea580c;
+  font-size: 42rpx;
+  font-weight: 800;
+  line-height: 98rpx;
+  text-align: center;
+}
+
+.profile-copy {
+  flex: 1;
+}
+
+.profile-name {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.profile-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  opacity: 0.88;
+}
+
+.profile-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18rpx;
+}
+
+.profile-stat {
+  padding: 24rpx;
+}
+
+.profile-stat-label {
+  display: block;
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+.profile-stat-value {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.profile-menu {
+  overflow: hidden;
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f8fafc;
+}
+
+.profile-item:last-child {
+  border-bottom: none;
+}
+
+.profile-item-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.profile-item-icon {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 70rpx;
+  text-align: center;
+}
+
+.profile-item-icon.soft {
+  background: linear-gradient(135deg, #fdba74, #fb923c);
+}
+
+.profile-item-icon.dark {
+  background: linear-gradient(135deg, #1f2937, #334155);
+}
+
+.profile-item-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.profile-item-arrow {
+  font-size: 22rpx;
+  color: #94a3b8;
+}

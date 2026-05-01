@@ -1,0 +1,42 @@
+<view class="order-page theme-page">
+  <view class="order-hero">
+    <text class="order-hero-kicker">MY ORDERS</text>
+    <text class="order-hero-title">订单中心</text>
+    <text class="order-hero-desc">查看下单记录、处理状态和最近一次点单明细。</text>
+  </view>
+
+  <view class="skeleton-list" wx:if="{{loading}}">
+    <view class="skeleton-card theme-card" wx:for="{{[1,2,3]}}" wx:key="index">
+      <view class="skeleton-line wide"></view>
+      <view class="skeleton-line"></view>
+      <view class="skeleton-line short"></view>
+    </view>
+  </view>
+
+  <view class="order-list" wx:elif="{{orders.length > 0}}">
+    <view class="order-card theme-card" wx:for="{{orders}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="order-card-head">
+        <view>
+          <text class="order-id">订单号 #{{item.id}}</text>
+          <text class="order-time">{{item.createdAt}}</text>
+        </view>
+        <text class="order-status {{item.statusTone}}">{{item.displayStatus}}</text>
+      </view>
+
+      <view class="order-summary">
+        <text class="order-summary-title">商品信息</text>
+        <text class="order-summary-text">{{item.itemSummary || '暂无商品明细'}}</text>
+      </view>
+
+      <view class="order-card-foot">
+        <text class="order-total-label">合计</text>
+        <text class="order-total">¥{{item.totalPrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="theme-empty theme-card">
+    <text class="theme-empty-title">还没有订单记录</text>
+    <text class="theme-empty-desc">去点单页选几道喜欢的菜，第一笔订单会出现在这里。</text>
+  </view>
+</view>

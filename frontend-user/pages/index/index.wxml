@@ -1,0 +1,79 @@
+<view class="home-page theme-page">
+  <view class="section-card theme-card">
+    <view class="section-head">
+      <view>
+        <text class="theme-section-title">鏂板搧鎺ㄨ崘</text>
+        <text class="theme-section-desc">涓诲帹鎺ㄨ崘锛岄€傚悎鍏堢湅鐪嬩粖澶╃殑鏂伴矞閫夋嫨銆?/text>
+      </view>
+      <text class="theme-pill">NEW</text>
+    </view>
+
+    <swiper
+      class="product-swiper"
+      indicator-dots="true"
+      autoplay="true"
+      interval="4000"
+      duration="800"
+      circular="true"
+      indicator-active-color="#f97316"
+      indicator-color="rgba(148, 163, 184, 0.4)"
+    >
+      <swiper-item wx:for="{{newProducts}}" wx:key="id">
+        <view class="spotlight-card" bindtap="goToProduct" data-id="{{item.id}}">
+          <view class="spotlight-image-wrap">
+            <image wx:if="{{item.imageUrl}}" class="spotlight-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+            <view wx:else class="spotlight-image placeholder">
+              <text>鏆傛棤鍥剧墖</text>
+            </view>
+          </view>
+          <view class="spotlight-body">
+            <text class="spotlight-name">{{item.name}}</text>
+            <text class="spotlight-desc">{{item.description || '鍒氬垰涓婃柊锛岄€傚悎椹笂灏濊瘯銆?}}</text>
+            <text class="spotlight-price">楼{{item.price}}</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="quick-panel theme-card">
+    <view class="quick-main" bindtap="goToMenu">
+      <view class="quick-icon">鐐?/view>
+      <view class="quick-copy">
+        <text class="quick-title">鐐瑰崟鍔熻兘</text>
+        <text class="quick-desc">娴忚鑿滃崟銆佸姞鍏ヨ喘鐗╄溅銆佸揩閫熸彁浜よ鍗曘€?/text>
+      </view>
+    </view>
+    <view class="quick-sub" bindtap="goToOrders">
+      <text class="quick-sub-title">鍘嗗彶璁㈠崟</text>
+      <text class="quick-sub-desc">闅忔椂鏌ョ湅澶勭悊鐘舵€佸拰鍘嗗彶璁板綍</text>
+    </view>
+  </view>
+
+  <view class="section-card theme-card" wx:if="{{popularProducts.length > 0}}">
+    <view class="section-head">
+      <view>
+        <text class="theme-section-title">鐑攢鎺ㄨ崘</text>
+        <text class="theme-section-desc">澶у鏈€杩戠偣寰楁渶澶氱殑鍑犻亾鑿滐紝閫傚悎鐩存帴鎶勪綔涓氥€?/text>
+      </view>
+      <text class="theme-pill hot">HOT</text>
+    </view>
+
+    <view class="popular-grid">
+      <view class="popular-card" wx:for="{{popularProducts}}" wx:key="id" bindtap="goToProduct" data-id="{{item.id}}">
+        <view class="popular-media">
+          <image wx:if="{{item.imageUrl}}" class="popular-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+          <view wx:else class="popular-image placeholder">
+            <text>鏆傛棤鍥剧墖</text>
+          </view>
+          <text class="popular-badge">鐑崠</text>
+        </view>
+        <text class="popular-name">{{item.name}}</text>
+        <view class="popular-footer">
+          <text class="popular-price">楼{{item.price}}</text>
+          <text class="popular-count">宸插敭 {{item.orderCount || 0}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

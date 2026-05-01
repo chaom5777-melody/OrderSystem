@@ -1,0 +1,37 @@
+<view class="detail-order-page theme-page" wx:if="{{order}}">
+  <view class="detail-order-hero">
+    <text class="detail-order-kicker">ORDER DETAIL</text>
+    <text class="detail-order-title">订单 #{{order.id}}</text>
+    <view class="detail-order-status {{order.statusTone}}">
+      <text class="detail-order-status-text">{{order.displayStatus}}</text>
+      <text class="detail-order-status-desc">{{order.statusDesc}}</text>
+    </view>
+  </view>
+
+  <view class="detail-order-card theme-card">
+    <view class="info-row">
+      <text class="info-label">下单时间</text>
+      <text class="info-value">{{order.createdAt}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">订单金额</text>
+      <text class="info-value price">¥{{order.totalPrice}}</text>
+    </view>
+  </view>
+
+  <view class="detail-order-card theme-card">
+    <text class="theme-section-title">商品明细</text>
+    <view class="line-item" wx:for="{{order.items}}" wx:key="index">
+      <view>
+        <text class="line-item-name">{{item.name}}</text>
+        <text class="line-item-meta">单价 ¥{{item.price}}</text>
+      </view>
+      <text class="line-item-total">x{{item.quantity}}</text>
+    </view>
+  </view>
+
+  <view class="detail-order-actions">
+    <button wx:if="{{order.status === 'PENDING'}}" class="theme-primary-btn action-btn" bindtap="payOrder">立即支付</button>
+    <button class="theme-secondary-btn action-btn" bindtap="goBack">返回上一页</button>
+  </view>
+</view>

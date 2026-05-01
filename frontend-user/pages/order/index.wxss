@@ -1,0 +1,162 @@
+.order-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.order-hero {
+  padding: 34rpx 30rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(135deg, #fff3e2, #fed7aa);
+  box-shadow: 0 20rpx 44rpx rgba(249, 115, 22, 0.16);
+}
+
+.order-hero-kicker {
+  display: block;
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+  color: #c2410c;
+}
+
+.order-hero-title {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 46rpx;
+  font-weight: 800;
+  color: #7c2d12;
+}
+
+.order-hero-desc {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  line-height: 1.8;
+  color: #9a3412;
+}
+
+.skeleton-list,
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.skeleton-card {
+  padding: 24rpx;
+}
+
+.skeleton-line {
+  height: 24rpx;
+  margin-bottom: 18rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeleton-line.wide {
+  height: 32rpx;
+  width: 68%;
+}
+
+.skeleton-line.short {
+  width: 42%;
+  margin-bottom: 0;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.order-card {
+  padding: 24rpx;
+}
+
+.order-card-head,
+.order-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-id {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.order-time {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.order-status {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.order-status.pending {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.order-status.preparing {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.order-status.completed {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.order-status.cancelled {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.order-summary {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: #fffaf5;
+}
+
+.order-summary-title {
+  display: block;
+  font-size: 22rpx;
+  color: #c2410c;
+}
+
+.order-summary-text {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: #334155;
+}
+
+.order-card-foot {
+  margin-top: 20rpx;
+}
+
+.order-total-label {
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+.order-total {
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #dc2626;
+}
